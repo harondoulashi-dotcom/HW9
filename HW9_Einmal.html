@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Hauswirtschaft Klasse 9 – Test: Einkaufen mit Köpfchen</title>
+<style>
+:root{
+  --bg:#f4f5f0; --card:#fff; --ink:#1f2a24; --muted:#5f6b64; --line:#dfe3dc;
+  --acc:#2f7d5b; --acc-soft:#e3f1ea; --warn:#b7791f; --warn-soft:#fdf3e1;
+  --bad:#c0392b; --bad-soft:#fbe9e7; --good:#2f7d5b; --good-soft:#e3f1ea;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:21px;line-height:1.35;margin:0 0 12px}
+p{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+
+/* Buttons */
+.btn{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;min-height:48px;padding:10px 20px;border-radius:12px;cursor:pointer;touch-action:manipulation}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45}
+.btnrow{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+
+/* Start */
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.field input{width:100%;font-size:18px;min-height:48px;padding:10px 12px;border:1px solid #c9cfc6;border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus{outline:3px solid var(--acc-soft);border-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.err{color:var(--bad);font-weight:600;min-height:24px}
+.info{background:var(--acc-soft);border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.info ul{margin:6px 0 0;padding-left:20px}
+
+/* Topbar */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,245,240,.97);border-bottom:1px solid var(--line);padding:10px 16px 8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.top-inner{max-width:860px;margin:0 auto}
+.tb-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}
+.tb-title{font-weight:700}
+.progress{height:8px;background:#dfe5dc;border-radius:5px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;width:0;background:var(--acc);transition:width .25s}
+#nav{display:flex;flex-wrap:wrap;gap:6px}
+#nav button{appearance:none;-webkit-appearance:none;width:44px;height:44px;border-radius:10px;border:1px solid #c9cfc6;background:#fff;font:600 16px/1 inherit;font-family:inherit;color:var(--ink);touch-action:manipulation;cursor:pointer}
+#nav button.done{background:var(--acc);border-color:var(--acc);color:#fff}
+#nav button.partial{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
+#nav button.cur{outline:3px solid var(--ink);outline-offset:1px}
+
+/* Task */
+.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.qnum{font-weight:700;color:var(--ink)}
+.tag{background:var(--acc-soft);color:var(--acc);border-radius:20px;padding:2px 10px;font-weight:600}
+.qpts{margin-left:auto}
+.hint{font-size:15px;color:var(--muted);margin:-4px 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;-webkit-tap-highlight-color:transparent}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .mark{flex:0 0 26px;height:26px;border:2px solid #9aa59e;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff}
+.opt.cb .mark{border-radius:7px}
+.opt.sel{border-color:var(--acc);background:var(--acc-soft)}
+.opt.sel .mark{border-color:var(--acc);background:var(--acc)}
+.opt.sel .mark::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.opt.cb.sel .mark::after{width:7px;height:13px;border-radius:0;background:none;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+
+/* Cloze */
+.cloze{font-size:19px;line-height:2.5}
+.gap{font:inherit;font-size:18px;line-height:1.2;min-height:44px;padding:6px 8px;margin:0 4px;border:2px solid #9aa59e;border-radius:8px;background:#fffef6;color:var(--ink);vertical-align:baseline;max-width:100%}
+.gap:focus{outline:none;border-color:var(--acc);background:#fff;box-shadow:0 0 0 3px var(--acc-soft)}
+.gap.filled{border-color:var(--acc)}
+
+/* Drag & Drop */
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;padding:12px;border:2px dashed #b9c2b6;border-radius:12px;background:#fafbf8;margin-bottom:16px}
+.pool-empty{color:var(--muted);align-self:center;font-size:15px}
+.chip{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border-radius:24px;background:#fff;border:2px solid #9aa59e;font-weight:600;font-size:16px;line-height:1.25;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.chip.selected{border-color:var(--acc);background:var(--acc);color:#fff;box-shadow:0 3px 10px rgba(47,125,91,.35)}
+.chip.placed{background:var(--acc-soft);border-color:var(--acc)}
+.chip.dragging{opacity:.35}
+.ghost{position:fixed;z-index:100;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.25);transform:scale(1.04);margin:0}
+.targets{display:grid;gap:12px}
+.targets.sort{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.target{border:2px solid var(--line);border-radius:12px;background:#fff;padding:12px;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.targets.match .target{display:grid;grid-template-columns:1fr minmax(170px,40%);gap:12px;align-items:center}
+@media (max-width:600px){.targets.match .target{grid-template-columns:1fr}}
+.tlabel{font-weight:600}
+.targets.sort .tlabel{margin-bottom:8px}
+.zone{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:6px;border-radius:10px;background:#f3f5f1;border:2px dashed #c9cfc6;align-items:center}
+.ph{color:#98a29b;font-size:14px;padding:0 8px}
+.target.armed .zone{border-color:var(--acc);background:var(--acc-soft)}
+.target.hover .zone{border-color:var(--acc);background:#cfe8dc}
+
+/* Overview */
+.ov-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 18px}
+.ov-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;text-align:left;min-height:48px;cursor:pointer}
+.ov-item .st{font-size:14px;font-weight:600;border-radius:20px;padding:2px 10px}
+.st.empty{background:var(--bad-soft);color:var(--bad)}
+.st.partial{background:var(--warn-soft);color:var(--warn)}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-box .btnrow{justify-content:flex-end}
+
+/* Banner */
+.banner{max-width:860px;margin:12px auto 0;padding:10px 14px;border-radius:10px;font-size:15px;font-weight:600}
+.banner.warn{background:var(--warn-soft);color:#7a4f0e;border:1px solid #f0d7a8}
+
+/* Done */
+.done-head{text-align:center}
+.bigcheck{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.send{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:15px;font-weight:600}
+.send.ok{background:var(--good-soft);color:var(--good)}
+.send.wait{background:#eef1ec;color:var(--muted)}
+.send.fail{background:var(--bad-soft);color:var(--bad)}
+.scorebox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.scorebox div{background:#f6f8f4;border-radius:12px;padding:14px 6px}
+.scorebox b{display:block;font-size:30px;line-height:1.2}
+.scorebox span{font-size:14px;color:var(--muted)}
+@media (max-width:520px){.scorebox{grid-template-columns:1fr}}
+.rv{border-left:6px solid var(--line)}
+.rv.full{border-left-color:var(--good)}
+.rv.part{border-left-color:var(--warn)}
+.rv.zero{border-left-color:var(--bad)}
+.rv h3{font-size:17px;margin:0 0 10px}
+.rv-opt{padding:8px 12px;border-radius:8px;margin-bottom:6px;border:1px solid var(--line);font-size:16px}
+.rv-opt.ok{background:var(--good-soft);border-color:#b7dcc8}
+.rv-opt.wrong{background:var(--bad-soft);border-color:#f0c1bb}
+.rv-opt.missed{border:2px dashed var(--good)}
+.rv-opt .lbl{font-size:13px;font-weight:700;margin-left:6px}
+.rv-cloze{font-size:17px;line-height:2.1}
+.ans{padding:2px 8px;border-radius:6px;font-weight:600}
+.ans.ok{background:var(--good-soft);color:var(--good)}
+.ans.wrong{background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.ans.fix{background:var(--good-soft);color:var(--good);margin-left:4px}
+.rv-dnd{margin:0;padding:0;list-style:none}
+.rv-dnd li{padding:8px 12px;border-radius:8px;margin-bottom:6px;font-size:16px}
+.rv-dnd li.ok{background:var(--good-soft)}
+.rv-dnd li.wrong{background:var(--bad-soft)}
+.pts{font-weight:700;float:right;font-size:15px}
+.gap,.chip,.zone,#nav button{min-height:44px}#nav button{min-width:44px}.gap{font-size:18px;max-width:100%}.scorebox>div b{font-size:clamp(18px,4vw,27px)}
+</style>
+</head>
+<body>
+
+<header class="top" id="topbar" hidden>
+  <div class="top-inner">
+    <div class="tb-row"><span class="tb-title">HW 9 · Einkaufen mit Köpfchen</span><span id="tbInfo" class="muted"></span></div>
+    <div class="progress"><div id="progFill"></div></div>
+    <nav id="nav" aria-label="Aufgabenübersicht"></nav>
+  </div>
+</header>
+
+<div id="bannerWrap"></div>
+
+<main>
+  <div id="fallback" class="card">Öffne diese Datei im Browser mit aktiviertem JavaScript. Die Dateivorschau allein reicht nicht aus.</div>
+  <!-- STARTSEITE -->
+  <section id="scrStart" hidden>
+    <div class="card">
+      <h1>Test Hauswirtschaft · Klasse 9</h1>
+      <p class="muted">Einkaufen mit Köpfchen · Schulküche, Supermarkt und Haushaltsbudget</p>
+      <div class="info">
+        <b>So funktioniert der Test</b>
+        <ul>
+          <li><b>20 Aufgaben · 54 Punkte · ca. 45 Minuten</b></li><li>Du kannst jederzeit vor- und zurückspringen und Antworten ändern.</li>
+          <li>Deine Antworten werden automatisch gespeichert.</li>
+          <li>Du hast <b>einen Versuch</b>. Nach der Abgabe siehst du nur dein Ergebnis.</li>
+          <li>Gib deinen Namen und deine Klasse ein.</li>
+        </ul>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>Vorname</span><input maxlength="50" id="inVn" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+        <label class="field"><span>Nachname</span><input maxlength="50" id="inNn" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+        <label class="field"><span>Klasse</span><input maxlength="50" id="inKl" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. 9b"></label>
+      </div>
+      <div class="err" id="startErr"></div>
+      <div class="btnrow" style="justify-content:flex-end"><button class="btn primary" id="btnStart">Test starten</button></div>
+    </div>
+  </section>
+
+  <!-- AUFGABEN -->
+  <section id="scrTest" hidden>
+    <div class="card" id="qwrap"></div>
+    <div class="btnrow">
+      <button class="btn" id="btnPrev">← Zurück</button>
+      <button class="btn primary" id="btnNext">Weiter →</button>
+    </div>
+  </section>
+
+  <!-- ÜBERSICHT VOR ABGABE -->
+  <section id="scrOverview" hidden></section>
+
+  <!-- NACH ABGABE -->
+  <section id="scrDone" hidden></section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+(()=>{
+"use strict";
+
+/* =========================================================================
+   EINSTELLUNGEN
+   ========================================================================= */
+const CONFIG = {
+  // ======================================================================
+  // >>> HIER DIE WEB-APP-URL AUS GOOGLE APPS SCRIPT EINTRAGEN <<<
+  //     Beispiel: "https://script.google.com/macros/s/AKfy.../exec"
+  //     Leer lassen = Testmodus (nur Sperre auf dem iPad, nichts wird gesendet)
+  WEBAPP_URL: "",
+  // ======================================================================
+
+  STORAGE_KEY: "hw9_einkauf_54_once_local",   // bei einem neuen Test ändern
+  SHOW_RESULTS: true,                    // Punkte und Note nach Abgabe zeigen
+  GRADES: [                              // Notenschlüssel (Prozent ab ...)
+    {min: 87, note: "1", text: "sehr gut"},
+    {min: 73, note: "2", text: "gut"},
+    {min: 59, note: "3", text: "befriedigend"},
+    {min: 45, note: "4", text: "ausreichend"},
+    {min: 18, note: "5", text: "mangelhaft"},
+    {min: 0,  note: "6", text: "ungenügend"}
+  ]
+};
+
+/* =========================================================================
+   AUFGABEN
+   sc = Single Choice (1 P.), mc = Multiple Choice (1 P. je richtige Antwort,
+   falsche Kreuze ziehen ab), dnd = Zuordnen (1 P. je Begriff),
+   cloze = Lückentext (1 P. je Lücke)
+   ========================================================================= */
+const TASKS = [
+ {
+  "id": "A1",
+  "topic": "Sicher in der Küche",
+  "type": "sc",
+  "text": "Beim Schneiden rutscht dir ein Messer aus der Hand und fällt. Was ist richtig?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Ich lasse es fallen und trete einen Schritt zurück.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Ich versuche, es schnell aufzufangen."
+   },
+   {
+    "id": "c",
+    "t": "Ich halte den Fuß darunter, damit es nicht auf den Boden schlägt."
+   },
+   {
+    "id": "d",
+    "t": "Ich greife sofort danach, damit niemand darauf tritt."
+   }
+  ]
+ },
+ {
+  "id": "A2",
+  "topic": "Sicher in der Küche",
+  "type": "mc",
+  "text": "Welche Regeln gelten in der Schulküche?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Ich wasche meine Hände gründlich mit Seife.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Ich bediene Elektrogeräte nur mit trockenen Händen.",
+    "c": true
+   },
+   {
+    "id": "c",
+    "t": "Ich drehe Pfannenstiele so, dass niemand daran hängen bleibt.",
+    "c": true
+   },
+   {
+    "id": "d",
+    "t": "Messer lege ich zum Einweichen ins Spülwasser."
+   },
+   {
+    "id": "e",
+    "t": "Heiße Griffe fasse ich mit einem feuchten Tuch an."
+   },
+   {
+    "id": "f",
+    "t": "Kleine Wunden lasse ich offen, damit sie an der Luft heilen."
+   }
+  ]
+ },
+ {
+  "id": "A3",
+  "topic": "Sicher in der Küche",
+  "type": "cloze",
+  "text": "Ergänze die drei Küchenregeln. Wähle aus der Wortliste für jede Lücke ein passendes Wort. Zwei Wörter bleiben übrig.",
+  "cloze": "Ich schneide mit angezogenen {{g1}}. Rohe tierische Lebensmittel trenne ich von {{g2}} Speisen. Bei einem Unfall stoppe ich die Arbeit und hole die {{g3}}.",
+  "gaps": {
+   "g1": {
+    "accept": [
+     "Fingerspitzen",
+     "Fingerkuppen",
+     "Fingern",
+     "Finger"
+    ],
+    "w": 13
+   },
+   "g2": {
+    "accept": [
+     "verzehrfertigen",
+     "verzehrfertige",
+     "verzehrfertig",
+     "fertigen"
+    ],
+    "w": 14
+   },
+   "g3": {
+    "accept": [
+     "Lehrkraft",
+     "Lehrerin",
+     "Lehrer",
+     "Lehrperson"
+    ],
+    "w": 11
+   }
+  }
+ },
+ {
+  "id": "A4",
+  "topic": "Mit mir nicht!",
+  "type": "dnd",
+  "mode": "match",
+  "text": "Lina will nur Brot und Käse kaufen. Ordne jeder Situation den passenden Verkaufstrick zu.",
+  "targets": [
+   {
+    "id": "t1",
+    "label": "Vor dem Eingang steht ein Schild: „Nur heute!“",
+    "cap": 1
+   },
+   {
+    "id": "t2",
+    "label": "Am Brotregal liegen passende Aufstriche.",
+    "cap": 1
+   },
+   {
+    "id": "t3",
+    "label": "Auf dem Weg zur Kasse greift sie spontan zu einem Schokoriegel.",
+    "cap": 1
+   },
+   {
+    "id": "t4",
+    "label": "Die teure Marke steht im mittleren Regalfach.",
+    "cap": 1
+   }
+  ],
+  "items": [
+   {
+    "id": "i1",
+    "t": "Zeitdruck",
+    "target": "t1"
+   },
+   {
+    "id": "i2",
+    "t": "Verbundplatzierung",
+    "target": "t2"
+   },
+   {
+    "id": "i3",
+    "t": "Impulskauf",
+    "target": "t3"
+   },
+   {
+    "id": "i4",
+    "t": "Platzierung auf Augenhöhe",
+    "target": "t4"
+   }
+  ]
+ },
+ {
+  "id": "A5",
+  "topic": "Supermarkt-Detektive",
+  "type": "dnd",
+  "mode": "match",
+  "text": "Nuri hat Hunger und möchte nur Brot kaufen. Ordne die Einflüsse den Bereichen zu.",
+  "targets": [
+   {
+    "id": "t1",
+    "label": "Körper",
+    "cap": 1
+   },
+   {
+    "id": "t2",
+    "label": "Freunde",
+    "cap": 1
+   },
+   {
+    "id": "t3",
+    "label": "Laden",
+    "cap": 1
+   },
+   {
+    "id": "t4",
+    "label": "Medien",
+    "cap": 1
+   }
+  ],
+  "items": [
+   {
+    "id": "i1",
+    "t": "Nuri hat Hunger",
+    "target": "t1"
+   },
+   {
+    "id": "i2",
+    "t": "Ein Freund empfiehlt einen Riegel",
+    "target": "t2"
+   },
+   {
+    "id": "i3",
+    "t": "Rotes Rabattschild für Saft",
+    "target": "t3"
+   },
+   {
+    "id": "i4",
+    "t": "Saftwerbung aus einem Video",
+    "target": "t4"
+   }
+  ]
+ },
+ {
+  "id": "A6",
+  "topic": "Supermarkt-Detektive",
+  "type": "sc",
+  "text": "Eine Packung Nudeln mit 400 g kostet 1,20 €. Wie hoch ist der Grundpreis (Preis pro Kilogramm)?",
+  "options": [
+   {
+    "id": "a",
+    "t": "3,00 €/kg",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "4,80 €/kg"
+   },
+   {
+    "id": "c",
+    "t": "0,30 €/kg"
+   },
+   {
+    "id": "d",
+    "t": "2,40 €/kg"
+   }
+  ]
+ },
+ {
+  "id": "A7",
+  "topic": "Supermarkt-Detektive",
+  "type": "cloze",
+  "text": "Berechne den Grundpreis und vergleiche mit einer 400-g-Packung Nudeln für 1,20 €.",
+  "cloze": "Eine 750-g-Packung Nudeln kostet 2,10 €. Ihr Kilopreis beträgt {{g1}} €/kg. Pro Kilogramm ist damit die {{g2}}-g-Packung günstiger.",
+  "gaps": {
+   "g1": {
+    "num": 2.8,
+    "show": "2,80"
+   },
+   "g2": {
+    "num": 750,
+    "tol": 0,
+    "show": "750"
+   }
+  }
+ },
+ {
+  "id": "A8",
+  "topic": "Supermarkt-Detektive",
+  "type": "sc",
+  "text": "Warum stehen bekannte, teurere Marken oft im mittleren Regalfach?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Weil dort viele Erwachsene zuerst hinschauen und häufiger zugreifen.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Weil teure Produkte schwerer sind."
+   },
+   {
+    "id": "c",
+    "t": "Weil es gesetzlich so vorgeschrieben ist."
+   },
+   {
+    "id": "d",
+    "t": "Weil sie dort länger frisch bleiben."
+   }
+  ]
+ },
+ {
+  "id": "A9",
+  "topic": "Supermarkt-Detektive",
+  "type": "cloze",
+  "text": "An der Kasse kostet ein Riegel 0,85 €. Im Regal kostet eine Viererpackung derselben Riegel 2,80 €.",
+  "cloze": "Acht einzelne Riegel kosten {{g1}} €. Zwei Viererpackungen kosten {{g2}} €. Mit den Viererpackungen spart man {{g3}} €.",
+  "gaps": {
+   "g1": {
+    "num": 6.8,
+    "show": "6,80"
+   },
+   "g2": {
+    "num": 5.6,
+    "show": "5,60"
+   },
+   "g3": {
+    "num": 1.2,
+    "show": "1,20"
+   }
+  }
+ },
+ {
+  "id": "A10",
+  "topic": "Supermarkt-Detektive",
+  "type": "sc",
+  "text": "Am großen roten Schild: 500 g Müsli für 1,99 €. Im normalen Regal: dieselbe Sorte, 500 g für 1,89 €. Welche Aussage stimmt?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Das normale Regal ist günstiger. Bei drei Packungen spart man 0,30 €.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Das rote Schild ist günstiger, weil es ein Angebot ist."
+   },
+   {
+    "id": "c",
+    "t": "Beide Angebote kosten gleich viel."
+   },
+   {
+    "id": "d",
+    "t": "Das normale Regal ist günstiger. Bei drei Packungen spart man 0,10 €."
+   }
+  ]
+ },
+ {
+  "id": "A11",
+  "topic": "Supermarkt-Detektive",
+  "type": "sc",
+  "text": "Eine Packung Cornflakes enthielt bisher 500 g. Die neue Packung enthält 450 g und kostet weiterhin 2,25 €. Um wie viel Prozent ist die Füllmenge gesunken?",
+  "options": [
+   {
+    "id": "a",
+    "t": "10 %",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "5 %"
+   },
+   {
+    "id": "c",
+    "t": "50 %"
+   },
+   {
+    "id": "d",
+    "t": "45 %"
+   }
+  ]
+ },
+ {
+  "id": "A12",
+  "topic": "Supermarkt-Detektive",
+  "type": "mc",
+  "text": "Ein Videoclip zeigt eine beliebte Sportlerin mit einem Drink (500 ml für 2 €). Sie sagt: „Damit gewinnst du jedes Spiel!“ Welche Aussagen kannst du anhand von Preis und Füllmenge überprüfen?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Die Flasche enthält 500 ml.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Die Flasche kostet 2 €.",
+    "c": true
+   },
+   {
+    "id": "c",
+    "t": "Der Literpreis beträgt 4 €.",
+    "c": true
+   },
+   {
+    "id": "d",
+    "t": "Mit dem Drink gewinnst du jedes Spiel."
+   },
+   {
+    "id": "e",
+    "t": "Es ist der beste Drink auf dem Markt."
+   }
+  ]
+ },
+ {
+  "id": "A13",
+  "topic": "Supermarkt-Detektive",
+  "type": "cloze",
+  "text": "Miras Einkauf kostet 18 €. Ab 25 € Einkaufswert gibt es einen Gutschein über 4 €, der sofort abgezogen wird. Mira überlegt, für 7 € ungeplante Waren zu kaufen.",
+  "cloze": "Ohne Zusatzkauf zahlt Mira {{g1}} €. Mit Zusatzkauf und Gutschein zahlt sie {{g2}} €. Mit dem Gutschein zahlt sie also {{g3}} € mehr.",
+  "gaps": {
+   "g1": {
+    "num": 18,
+    "show": "18"
+   },
+   "g2": {
+    "num": 21,
+    "show": "21"
+   },
+   "g3": {
+    "num": 3,
+    "show": "3"
+   }
+  }
+ },
+ {
+  "id": "A14",
+  "topic": "Supermarkt-Detektive",
+  "type": "cloze",
+  "text": "Auf dem Kassenbon stehen: Brot 2,10 €, Äpfel 1,80 €, 2 × Milch zu je 1,15 €, Wasser 0,70 € und 0,25 € Pfand. Im Korb liegt aber nur eine Milch.",
+  "cloze": "Die Summe auf dem Bon beträgt {{g1}} €. Richtig wären nur {{g2}} €. Bei Zahlung mit 10 € bekommst du dann {{g3}} € zurück.",
+  "gaps": {
+   "g1": {
+    "num": 7.15,
+    "show": "7,15"
+   },
+   "g2": {
+    "num": 6,
+    "show": "6,00"
+   },
+   "g3": {
+    "num": 4,
+    "show": "4,00"
+   }
+  }
+ },
+ {
+  "id": "A15",
+  "topic": "Mit mir nicht!",
+  "type": "mc",
+  "text": "Du brauchst 1,5 kg Reis. Du kaufst nur ganze Packungen und gehst nur in einen Markt.<br>Markt A: 500 g für 1,40 € · Markt B: 750 g für 2,25 € · Markt C: 1 kg für 2,60 €<br>Welche Aussagen stimmen?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Markt C hat den niedrigsten Kilopreis.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Bei Markt A zahlst du für 1,5 kg heute am wenigsten.",
+    "c": true
+   },
+   {
+    "id": "c",
+    "t": "Bei Markt C zahlst du für 1,5 kg heute am wenigsten."
+   },
+   {
+    "id": "d",
+    "t": "Bei Markt B bleibt Reis übrig."
+   }
+  ]
+ },
+ {
+  "id": "A16",
+  "topic": "Mit mir nicht!",
+  "type": "sc",
+  "text": "Für vier Personen brauchst du 500 g Nudeln (1,20 €), 800 g Tomaten und vier Äpfel (je 0,45 €). 400 g Tomaten sind schon im Vorrat, eine Packung mit 400 g kostet 0,95 €. Dein Budget: 5 €. Reicht das Geld noch für einen Snack für 1,15 €?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Nein, der Einkauf kostet 3,95 €. Es bleiben nur 1,05 €.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Ja, der Einkauf kostet 3,75 €. Es bleiben 1,25 €."
+   },
+   {
+    "id": "c",
+    "t": "Nein, der Einkauf kostet 4,90 €. Es bleiben nur 0,10 €."
+   },
+   {
+    "id": "d",
+    "t": "Ja, es bleiben genau 1,15 €."
+   }
+  ]
+ },
+ {
+  "id": "A17",
+  "topic": "Bewusst einkaufen",
+  "type": "cloze",
+  "text": "Du hast 80 € für 28 Tage. Ziehe zuerst die beiden festen Ausgaben ab. Berechne dann den Betrag pro Woche und pro Tag. Teile für den Tagesbetrag das restliche Geld durch 28 und runde erst das Ergebnis auf zwei Nachkommastellen.",
+  "cloze": "Nach der Fahrkarte (−19,00 €) beträgt der Kontostand {{g1}} €. Nach der Telefonrechnung (−11,00 €) bleiben {{g2}} €. Bei vier Wochen sind das {{g3}} € pro Woche und im Durchschnitt rund {{g4}} € pro Tag.",
+  "gaps": {
+   "g1": {
+    "num": 61,
+    "show": "61,00"
+   },
+   "g2": {
+    "num": 50,
+    "show": "50,00"
+   },
+   "g3": {
+    "num": 12.5,
+    "show": "12,50"
+   },
+   "g4": {
+    "num": 1.79,
+    "tol": 1e-07,
+    "show": "1,79"
+   }
+  }
+ },
+ {
+  "id": "A18",
+  "topic": "Bewusst einkaufen",
+  "type": "dnd",
+  "mode": "sort",
+  "text": "Im Schrank stehen nur Öl, Salz und Gewürze. Seife und Zahnpasta sind fast leer. Es gibt keine weiteren Lebensmittel. Was hat Vorrang?",
+  "targets": [
+   {
+    "id": "t1",
+    "label": "Jetzt kaufen",
+    "cap": 99
+   },
+   {
+    "id": "t2",
+    "label": "Kann warten / verzichtbar",
+    "cap": 99
+   }
+  ],
+  "items": [
+   {
+    "id": "i1",
+    "t": "Zahnpasta",
+    "target": "t1"
+   },
+   {
+    "id": "i2",
+    "t": "Seife",
+    "target": "t1"
+   },
+   {
+    "id": "i3",
+    "t": "Haferflocken",
+    "target": "t1"
+   },
+   {
+    "id": "i4",
+    "t": "Linsen",
+    "target": "t1"
+   },
+   {
+    "id": "i5",
+    "t": "Schokolade",
+    "target": "t2"
+   },
+   {
+    "id": "i6",
+    "t": "Limonade",
+    "target": "t2"
+   }
+  ]
+ },
+ {
+  "id": "A19",
+  "topic": "Bewusst einkaufen",
+  "type": "dnd",
+  "mode": "sort",
+  "text": "Vergleiche jede Situation einzeln mit deinem ursprünglichen Einkaufsplan. Wie verändert sich das Geld, das nach dem Einkauf übrig bleibt?",
+  "targets": [
+   {
+    "id": "t1",
+    "label": "Restbetrag steigt",
+    "cap": 99
+   },
+   {
+    "id": "t2",
+    "label": "Restbetrag sinkt",
+    "cap": 99
+   }
+  ],
+  "items": [
+   {
+    "id": "i1",
+    "t": "Du bekommst 2,50 € Pfand zurück.",
+    "target": "t1"
+   },
+   {
+    "id": "i2",
+    "t": "Ein Brot ist verdorben und muss ersetzt werden.",
+    "target": "t2"
+   },
+   {
+    "id": "i3",
+    "t": "Du brauchst zusätzlich Spülmittel.",
+    "target": "t2"
+   },
+   {
+    "id": "i4",
+    "t": "Du bekommst 1 kg Reis geschenkt und streichst eine geplante Packung.",
+    "target": "t1"
+   },
+   {
+    "id": "i5",
+    "t": "Eine Preiserhöhung kostet 1,80 € mehr.",
+    "target": "t2"
+   },
+   {
+    "id": "i6",
+    "t": "Du erhältst 3 € Rabatt auf den Einkauf.",
+    "target": "t1"
+   }
+  ]
+ },
+ {
+  "id": "A20",
+  "topic": "Mit mir nicht!",
+  "type": "mc",
+  "text": "Du willst Brot (2,00 €), Milch (1,10 €) und Obst (2,50 €) kaufen. Dein Limit beträgt 7 €. Im Laden gibt es zusätzlich Chips (1,49 €) und ein Getränk (0,99 €). Welche Aussagen stimmen?",
+  "options": [
+   {
+    "id": "a",
+    "t": "Nach dem geplanten Einkauf bleiben 1,40 €.",
+    "c": true
+   },
+   {
+    "id": "b",
+    "t": "Das Getränk passt noch ins Limit.",
+    "c": true
+   },
+   {
+    "id": "c",
+    "t": "Die Chips passen noch ins Limit."
+   },
+   {
+    "id": "d",
+    "t": "Chips und Getränk passen beide zusammen ins Limit."
+   }
+  ]
+ }
+];
+
+/* =========================================================================
+   HILFSFUNKTIONEN
+   ========================================================================= */
+const $ = s => document.querySelector(s);
+const byId = Object.fromEntries(TASKS.map(t => [t.id, t]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(arr){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rid(){ return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join(""); }
+function fmt(n){ return (Math.round(n * 100) / 100).toLocaleString("de-DE", {maximumFractionDigits: 2}); }
+
+function maxPts(t){
+  if (t.type === "sc") return 1;
+  if (t.type === "mc") return t.options.filter(o => o.c).length;
+  if (t.type === "cloze") return Object.keys(t.gaps).length;
+  if (t.type === "dnd") return t.items.length;
+  return 0;
+}
+const MAX_TOTAL = TASKS.reduce((s, t) => s + maxPts(t), 0);
+
+function normText(s){ return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "").replace(/[.,;:!?„“"'()-]/g, ""); }
+function parseNum(s){
+  let x = String(s == null ? "" : s).toLowerCase().replace(/euro|eur|€|kg|g|%|\/|\s/g, "").replace(",", ".");
+  if (!/^-?\d*\.?\d+$/.test(x)) return NaN;
+  return parseFloat(x);
+}
+function gapOk(gap, val){
+  if (val == null || String(val).trim() === "") return false;
+  if (gap.num !== undefined){
+    const v = parseNum(val);
+    const tol = gap.tol !== undefined ? gap.tol : 0.005;
+    return !isNaN(v) && Math.abs(v - gap.num) <= tol + 1e-9;
+  }
+  return gap.accept.some(a => normText(a) === normText(val));
+}
+function gapShow(gap){ return gap.show || (gap.accept ? gap.accept[0] : fmt(gap.num)); }
+
+function score(t, a){
+  if (t.type === "sc"){ const o = t.options.find(o => o.id === a); return o && o.c ? 1 : 0; }
+  if (t.type === "mc"){
+    const sel = Array.isArray(a) ? a : [];
+    const hits = sel.filter(id => (t.options.find(o => o.id === id) || {}).c).length;
+    return Math.max(0, hits - (sel.length - hits));
+  }
+  if (t.type === "cloze"){ return Object.keys(t.gaps).filter(g => gapOk(t.gaps[g], a && a[g])).length; }
+  if (t.type === "dnd"){ return t.items.filter(i => a && a[i.id] === i.target).length; }
+  return 0;
+}
+function studentKey(vn, nn, kl){
+  const n = s => String(s).toLowerCase().normalize("NFC").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[\s|]+/g, "");
+  return n(vn) + "|" + n(nn) + "|" + n(kl);
+}
+function gradeFor(pct){ return CONFIG.GRADES.find(g => pct >= g.min) || CONFIG.GRADES[CONFIG.GRADES.length - 1]; }
+
+function answerStatus(t){
+  const a = S.answers[t.id];
+  if (t.type === "sc") return a ? "done" : "empty";
+  if (t.type === "mc") return (a && a.length) ? "done" : "empty";
+  if (t.type === "cloze"){
+    const ids = Object.keys(t.gaps);
+    const n = ids.filter(g => a && String(a[g] == null ? "" : a[g]).trim() !== "").length;
+    return n === 0 ? "empty" : n === ids.length ? "done" : "partial";
+  }
+  if (t.type === "dnd"){
+    const n = t.items.filter(i => a && a[i.id]).length;
+    return n === 0 ? "empty" : n === t.items.length ? "done" : "partial";
+  }
+  return "empty";
+}
+
+/* =========================================================================
+   SPEICHER
+   ========================================================================= */
+let S = null;
+const LOCK_KEY = () => CONFIG.STORAGE_KEY + "_abgegeben";
+function load(){ try { const r = localStorage.getItem(CONFIG.STORAGE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function save(){ try {const old=load(); if(old && (old.token!==S.token || (old.submitted && !S.submitted) || (old.sent && !S.sent))){location.reload();return;}localStorage.setItem(CONFIG.STORAGE_KEY,JSON.stringify(S));} catch(e){banner("Speichern blockiert. Lass diese Seite offen und lade sie nicht neu. Bitte Lehrkraft Bescheid geben.");} }
+function isLocked(){ try { return localStorage.getItem(LOCK_KEY()) === "1"; } catch (e) { return false; } }
+function setLock(){ try { localStorage.setItem(LOCK_KEY(), "1"); } catch (e) {} }
+
+/* =========================================================================
+   SERVER
+   ========================================================================= */
+async function api(payload){
+  const ctrl = ("AbortController" in window) ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+  try {
+    const res = await fetch(CONFIG.WEBAPP_URL, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload),
+      redirect: "follow",
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally { if (timer) clearTimeout(timer); }
+}
+
+/* =========================================================================
+   BILDSCHIRME
+   ========================================================================= */
+function show(id){
+  ["scrStart", "scrTest", "scrOverview", "scrDone"].forEach(s => { $("#" + s).hidden = (s !== id); });
+  $("#topbar").hidden = !(id === "scrTest" || id === "scrOverview");
+  window.scrollTo(0, 0);
+}
+function banner(text, cls){
+  const w = $("#bannerWrap");
+  if (!text){ w.innerHTML = ""; return; }
+  w.innerHTML = `<div class="banner ${cls || "warn"}">${text}</div>`;
+}
+function modal(title, html, buttons){
+  const box = $("#modalBox");
+  box.innerHTML = `<h2>${title}</h2><div>${html}</div><div class="btnrow"></div>`;
+  const row = box.querySelector(".btnrow");
+  buttons.forEach(b => {
+    const el = document.createElement("button");
+    el.className = "btn " + (b.cls || "");
+    el.textContent = b.label;
+    el.addEventListener("click", () => { $("#modal").hidden = true; if (b.fn) b.fn(); });
+    row.appendChild(el);
+  });
+  $("#modal").hidden = false;
+}
+
+/* ---------- Start ---------- */
+async function onStart(){
+  if(S || $("#btnStart").disabled)return;
+  if(load()){location.reload();return;}
+  const vn = $("#inVn").value.trim(), nn = $("#inNn").value.trim();
+  const kl = $("#inKl").value.trim().toUpperCase().replace(/\s/g, "");
+  const key = studentKey(vn, nn, kl);
+  const err = $("#startErr");
+  if (!vn || !nn || !kl){ err.textContent = "Bitte Vorname, Nachname und Klasse eintragen."; return; }
+  if (isLocked()){ err.textContent = "Auf diesem Gerät wurde der Test bereits abgegeben."; return; }
+  err.textContent = "";
+  const btn = $("#btnStart");
+  btn.disabled = true; btn.textContent = "Wird geprüft …";
+  try {
+    const pendingKey=CONFIG.STORAGE_KEY+"_start";
+    let token;
+    try{
+      const cached=JSON.parse(localStorage.getItem(pendingKey));
+      token=cached && cached.key===key ? cached.token : rid();
+      localStorage.setItem(pendingKey,JSON.stringify({token,key}));
+      if(!localStorage.getItem(pendingKey))throw Error();
+    }catch{err.textContent="Für einen einmaligen Versuch muss der Browser speichern können. Bitte öffne den Test in Safari und informiere die Lehrkraft.";return;}
+    if (CONFIG.WEBAPP_URL){
+      const r = await api({action: "check", student:{vn,nn,kl},token});
+      if (!r || !r.ok){ err.textContent = (r && r.msg) || "Für diesen Namen wurde der Test bereits abgegeben. Bitte Lehrkraft Bescheid geben."; return; }
+    }
+    if(load()||isLocked()){location.reload();return;}
+    newState({vn, nn, kl, key},token);
+    if(load())localStorage.removeItem(pendingKey);
+    buildNav();
+    goTask(0);
+  } catch (e) {
+    err.textContent = "Keine Verbindung zum Server. Bitte WLAN prüfen und erneut versuchen.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Test starten";
+  }
+}
+
+function newState(student,token){
+  S = {v: 1, token, student, order: shuffle(TASKS.map(t => t.id)), optOrder: {}, tgtOrder: {}, answers: {},
+       cur: 0, startedAt: new Date().toISOString(), submitted: false, sent: false, demo: !CONFIG.WEBAPP_URL};
+  TASKS.forEach(t => {
+    if (t.type === "sc" || t.type === "mc") S.optOrder[t.id] = shuffle(t.options.map(o => o.id));
+    if (t.type === "dnd"){
+      S.optOrder[t.id] = shuffle(t.items.map(i => i.id));
+      S.tgtOrder[t.id] = t.mode === "match" ? shuffle(t.targets.map(x => x.id)) : t.targets.map(x => x.id);
+    }
+  });
+  save();
+}
+
+/* ---------- Aufgaben ---------- */
+let dndSel = null;
+let lastChipUp = 0;
+const curTask = () => byId[S.order[S.cur]];
+
+function goTask(i){
+  if (!S || S.submitted) return;
+  S.cur = Math.max(0, Math.min(S.order.length - 1, i));
+  dndSel = null;
+  save();
+  show("scrTest");
+  renderTask();
+  updateChrome();
+}
+
+function renderTask(){
+  const t = curTask();
+  const a = S.answers[t.id];
+  const mp = maxPts(t);
+  let h = `<div class="qhead"><span class="qnum">Aufgabe ${S.cur + 1} von ${S.order.length}</span><span class="tag">${esc(t.topic)}</span><span class="qpts">${mp} ${mp === 1 ? "Punkt" : "Punkte"}</span></div>`;
+  h += `<h2>${t.text}</h2>`;
+
+  if (t.type === "sc" || t.type === "mc"){
+    const multi = t.type === "mc";
+    h += multi ? `<p class="hint">Mehrere Antworten möglich. Falsch angekreuzte Antworten ziehen Punkte ab (nicht unter 0).</p>`
+               : `<p class="hint">Wähle genau eine Antwort.</p>`;
+    h += `<div class="opts">` + S.optOrder[t.id].map(oid => {
+      const o = t.options.find(x => x.id === oid);
+      const ch = multi ? (Array.isArray(a) && a.includes(oid)) : a === oid;
+      return `<label class="opt ${multi ? "cb" : ""} ${ch ? "sel" : ""}"><input type="${multi ? "checkbox" : "radio"}" name="q_${t.id}" value="${oid}" ${ch ? "checked" : ""}><span class="mark"></span><span>${esc(o.t)}</span></label>`;
+    }).join("") + `</div>`;
+  }
+
+  if (t.type === "cloze"){
+    h += t.id==="A3" ? '<div class="info"><b>Wortliste</b><p style="line-height:1.9">Lehrkraft · Handflächen · verzehrfertigen · Schürze · Fingerspitzen</p></div>' : '<p class="hint">Trage nur Zahlen ein. Für Geldbeträge kannst du Komma oder Punkt verwenden.</p>';
+    const parts = t.cloze.split(/\{\{(\w+)\}\}/);
+    h += `<div class="cloze">` + parts.map((p, i) => {
+      if (i % 2 === 0) return esc(p);
+      const gap = t.gaps[p], isNum = gap.num !== undefined;
+      const val = a && a[p] != null ? a[p] : "";
+      return `<input maxlength="60" class="gap ${String(val).trim() ? "filled" : ""}" data-g="${p}" type="text" inputmode="${isNum ? "decimal" : "text"}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="Lücke ${p.slice(1)}" value="${esc(val)}" style="width:${(gap.w || 7) + 1}ch">`;
+    }).join("") + `</div>`;
+  }
+
+  if (t.type === "dnd"){
+    h += `<p class="hint">Tippe einen Begriff an und dann das passende Feld – oder ziehe ihn mit dem Finger. Zum Zurücklegen den Begriff im Feld antippen.</p>`;
+    const aa = a || {};
+    const order = S.optOrder[t.id];
+    const chip = (id, placed) => {
+      const it = t.items.find(x => x.id === id);
+      return `<div class="chip ${placed ? "placed" : ""} ${dndSel === id ? "selected" : ""}" data-item="${id}" role="button">${esc(it.t)}</div>`;
+    };
+    const pool = order.filter(id => !aa[id]);
+    h += `<div class="pool">${pool.length ? pool.map(id => chip(id, false)).join("") : `<span class="pool-empty">Alle Begriffe sind zugeordnet ✓</span>`}</div>`;
+    h += `<div class="targets ${t.mode}">` + S.tgtOrder[t.id].map(tid => {
+      const tg = t.targets.find(x => x.id === tid);
+      const inside = order.filter(id => aa[id] === tid);
+      return `<div class="target ${dndSel ? "armed" : ""}" data-target="${tid}"><div class="tlabel">${esc(tg.label)}</div><div class="zone">${inside.length ? inside.map(id => chip(id, true)).join("") : `<span class="ph">hier ablegen</span>`}</div></div>`;
+    }).join("") + `</div>`;
+  }
+
+  const wrap = $("#qwrap");
+  wrap.innerHTML = h;
+  bindTask(t);
+}
+
+function bindTask(t){
+  const wrap = $("#qwrap");
+  if (t.type === "sc"){
+    wrap.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+      S.answers[t.id] = inp.value; save();
+      wrap.querySelectorAll(".opt").forEach(l => l.classList.toggle("sel", l.querySelector("input").checked));
+      updateChrome();
+    }));
+  }
+  if (t.type === "mc"){
+    wrap.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
+      S.answers[t.id] = Array.from(wrap.querySelectorAll("input:checked")).map(x => x.value); save();
+      wrap.querySelectorAll(".opt").forEach(l => l.classList.toggle("sel", l.querySelector("input").checked));
+      updateChrome();
+    }));
+  }
+  if (t.type === "cloze"){
+    const gaps = Array.from(wrap.querySelectorAll(".gap"));
+    gaps.forEach((inp, idx) => {
+      inp.addEventListener("input", () => {
+        S.answers[t.id] = S.answers[t.id] || {};
+        S.answers[t.id][inp.dataset.g] = inp.value;
+        inp.classList.toggle("filled", inp.value.trim() !== "");
+        save(); updateChrome();
+      });
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter"){ e.preventDefault(); if (gaps[idx + 1]) gaps[idx + 1].focus(); else inp.blur(); }
+      });
+    });
+  }
+  if (t.type === "dnd"){
+    wrap.querySelectorAll(".chip").forEach(c => c.addEventListener("pointerdown", onChipDown));
+    wrap.querySelectorAll(".target").forEach(z => z.addEventListener("click", e => {
+      if (Date.now() - lastChipUp < 65) return;
+      if (e.target.closest(".chip")) return;
+      if (dndSel) place(t, dndSel, z.dataset.target);
+    }));
+    const pool = wrap.querySelector(".pool");
+    pool.addEventListener("click", e => {
+      if (Date.now() - lastChipUp < 65) return;
+      if (e.target.closest(".chip")) return;
+      if (dndSel){ dndSel = null; renderTask(); }
+    });
+  }
+}
+
+/* ---------- Drag & Drop (Tippen + Ziehen) ---------- */
+let drag = null;
+function onChipDown(e){
+  if (e.button !== undefined && e.button > 0) return;
+  if (drag) cleanupDrag();
+  const chip = e.currentTarget;
+  drag = {chip, id: chip.dataset.item, x: e.clientX, y: e.clientY, moved: false, ghost: null};
+  try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+  chip.addEventListener("pointermove", onChipMove);
+  chip.addEventListener("pointerup", onChipUp);
+  chip.addEventListener("pointercancel", onChipCancel);
+}
+function onChipMove(e){
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) > 8){
+    drag.moved = true;
+    const r = drag.chip.getBoundingClientRect();
+    drag.ox = drag.x - r.left; drag.oy = drag.y - r.top;
+    const g = drag.chip.cloneNode(true);
+    g.classList.add("ghost"); g.classList.remove("dragging");
+    g.style.width = r.width + "px";
+    document.body.appendChild(g);
+    drag.ghost = g;
+    drag.chip.classList.add("dragging");
+  }
+  if (drag.moved){
+    drag.ghost.style.left = (e.clientX - drag.ox) + "px";
+    drag.ghost.style.top = (e.clientY - drag.oy) + "px";
+    document.querySelectorAll(".target.hover").forEach(x => x.classList.remove("hover"));
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const tg = el && el.closest(".target");
+    if (tg) tg.classList.add("hover");
+    e.preventDefault();
+  }
+}
+function cleanupDrag(){
+  if (!drag) return;
+  const c = drag.chip;
+  c.removeEventListener("pointermove", onChipMove);
+  c.removeEventListener("pointerup", onChipUp);
+  c.removeEventListener("pointercancel", onChipCancel);
+  c.classList.remove("dragging");
+  if (drag.ghost) drag.ghost.remove();
+  document.querySelectorAll(".target.hover").forEach(x => x.classList.remove("hover"));
+  drag = null;
+}
+function onChipCancel(){ cleanupDrag(); }
+function onChipUp(e){
+  const d = drag;
+  cleanupDrag();
+  if (!d) return;
+  lastChipUp = Date.now();
+  const t = curTask();
+  if (d.moved){
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const tg = el && el.closest(".target");
+    if (tg) place(t, d.id, tg.dataset.target);
+    else if (el && el.closest(".pool")) unplace(t, d.id);
+    else renderTask();
+  } else {
+    tapChip(t, d.id);
+  }
+}
+function tapChip(t, id){
+  const a = S.answers[t.id] || {};
+  if (a[id]){
+    if (dndSel && dndSel !== id) place(t, dndSel, a[id]);
+    else unplace(t, id);
+  } else {
+    dndSel = (dndSel === id) ? null : id;
+    renderTask();
+  }
+}
+function place(t, id, targetId){
+  const a = S.answers[t.id] = S.answers[t.id] || {};
+  const tg = t.targets.find(x => x.id === targetId);
+  if (!tg) return;
+  if (tg.cap === 1){ Object.keys(a).forEach(k => { if (a[k] === targetId && k !== id) delete a[k]; }); }
+  else if (Object.keys(a).filter(k => a[k] === targetId && k !== id).length >= tg.cap) return;
+  a[id] = targetId;
+  dndSel = null;
+  save(); renderTask(); updateChrome();
+}
+function unplace(t, id){
+  const a = S.answers[t.id] || {};
+  delete a[id];
+  S.answers[t.id] = a;
+  dndSel = null;
+  save(); renderTask(); updateChrome();
+}
+
+/* ---------- Navigation / Fortschritt ---------- */
+function buildNav(){
+  const nav = $("#nav");
+  nav.innerHTML = S.order.map((id, i) => `<button type="button" data-i="${i}" aria-label="Aufgabe ${i + 1}">${i + 1}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b => b.addEventListener("click", () => goTask(+b.dataset.i)));
+}
+function updateChrome(){
+  if (!$("#nav").children.length) buildNav();
+  const onTest = !$("#scrTest").hidden;
+  let done = 0;
+  Array.from($("#nav").children).forEach((b, i) => {
+    const st = answerStatus(byId[S.order[i]]);
+    if (st === "done") done++;
+    b.className = st + (onTest && i === S.cur ? " cur" : "");
+  });
+  $("#progFill").style.width = (done / S.order.length * 100) + "%";
+  $("#tbInfo").textContent = `${S.student.vn} ${S.student.nn} · ${done}/${S.order.length} bearbeitet`;
+  $("#btnPrev").disabled = S.cur === 0;
+  $("#btnNext").textContent = S.cur === S.order.length - 1 ? "Zur Abgabe →" : "Weiter →";
+}
+
+/* ---------- Übersicht + Abgabe ---------- */
+function showOverview(){
+  const open = S.order.map((id, i) => ({i, t: byId[id], st: answerStatus(byId[id])})).filter(x => x.st !== "done");
+  const n = S.order.length - open.length;
+  let h = `<div class="card"><h2>Fast geschafft!</h2><p>Du hast <b>${n} von ${S.order.length}</b> Aufgaben vollständig bearbeitet.</p>`;
+  if (open.length){
+    h += `<p class="muted small">Diese Aufgaben sind noch offen oder unvollständig – antippen zum Bearbeiten:</p><div class="ov-list">` +
+      open.map(x => `<button class="ov-item" data-i="${x.i}"><span>Aufgabe ${x.i + 1} · ${esc(x.t.topic)}</span><span class="st ${x.st}">${x.st === "empty" ? "nicht bearbeitet" : "unvollständig"}</span></button>`).join("") + `</div>`;
+  } else {
+    h += `<p>Alle Aufgaben sind bearbeitet. Du kannst sie über die Nummern oben noch einmal kontrollieren.</p>`;
+  }
+  h += `<div class="btnrow"><button class="btn" id="ovBack">← Zurück zu den Aufgaben</button><button class="btn danger" id="ovSubmit">Test abgeben</button></div></div>`;
+  $("#scrOverview").innerHTML = h;
+  show("scrOverview");
+  updateChrome();
+  $("#scrOverview").querySelectorAll(".ov-item").forEach(b => b.addEventListener("click", () => goTask(+b.dataset.i)));
+  $("#ovBack").addEventListener("click", () => goTask(S.cur));
+  $("#ovSubmit").addEventListener("click", () => {
+    const extra = open.length ? `<p><b>${open.length} Aufgabe${open.length === 1 ? " ist" : "n sind"} noch nicht vollständig bearbeitet.</b></p>` : "";
+    modal("Wirklich abgeben?", `<p>Danach sind keine Änderungen mehr möglich.</p>${extra}`, [
+      {label: "Abbrechen"},
+      {label: "Ja, abgeben", cls: "danger", fn: submitTest}
+    ]);
+  });
+}
+
+function submitTest(){
+  if (S.submitted) return;
+  const per = TASKS.map(t => ({id: t.id, pts: score(t, S.answers[t.id]), max: maxPts(t)}));
+  const total = per.reduce((s, x) => s + x.pts, 0);
+  const pct = Math.round(total / MAX_TOTAL * 1000) / 10;
+  const g = gradeFor(pct);
+  S.submitted = true;
+  S.submittedAt = new Date().toISOString();
+  S.submissionId = S.token;
+  S.result = {per, total, max: MAX_TOTAL, pct, note: g.note, noteText: g.text};
+  S.sent = false;
+  if(S.demo){S.answers={}; S.student={};}
+  save(); setLock();
+  showDone();
+  startSending();
+}
+
+/* ---------- Senden mit Wiederholung ---------- */
+let sendTimer = null, sendTries = 0, sending = false;
+function startSending(){
+  if (S.sent){ setSend(S.sent === "demo" ? "demo" : "ok"); return; }
+  if (!CONFIG.WEBAPP_URL || S.demo){ S.sent = "demo"; save(); setSend("demo"); return; }
+  trySend();
+}
+async function trySend(){
+  if (sending || S.sent) return;
+  sending = true;
+  clearTimeout(sendTimer);
+  setSend(sendTries >= 1 ? "fail" : "wait");
+  try {
+    const res=await api({action:"submit",submissionId:S.submissionId,student:S.student,answers:S.answers,order:S.order,startedAt:S.startedAt});
+    if(res && res.ok && res.result && Number.isInteger(res.result.total)){
+      S.result=res.result; S.sent=true; S.answers={}; S.student={vn:"",nn:"",kl:""}; save();showDone();setSend("ok");sending=false;return;
+    }
+    if (res && res.reason === "used"){ setSend("used"); sending = false; return; }
+    throw new Error((res && res.msg) || "Fehler");
+  } catch (e) {
+    sendTries++;
+    sending = false;
+    setSend(sendTries >= 1 ? "fail" : "wait");
+    sendTimer = setTimeout(trySend, sendTries < 3 ? 5000 : 15000);
+  }
+}
+function setSend(state){
+  const el = $("#sendStatus");
+  if (!el) return;
+  const map = {
+    wait: ["wait", "Ergebnis wird übertragen …"],
+    ok:   ["ok", "Ergebnis wurde erfolgreich übertragen ✓"],
+    fail: ["fail", "Übertragung fehlgeschlagen – bitte Lehrkraft Bescheid geben. Es wird automatisch weiter versucht. <br><button class='btn' id='btnResend' style='margin-top:8px'>Jetzt erneut senden</button>"],
+    used: ["fail", "Für diesen Namen gibt es bereits eine Abgabe. Bitte Lehrkraft Bescheid geben."],
+    demo: ["wait", "Ergebnis auf diesem Gerät gespeichert."]
+  };
+  const [cls, txt] = map[state];
+  el.className = "send " + cls;
+  el.innerHTML = txt;
+  const b = $("#btnResend");
+  if (b) b.addEventListener("click", () => { sendTries = 0; trySend(); });
+}
+
+/* ---------- Ergebnis-Ansicht ---------- */
+function showDone(){
+  const r = S.result;
+  $("#qwrap").innerHTML=""; $("#scrOverview").innerHTML="";
+  let h = `<div class="card done-head"><div class="bigcheck">${r?"✓":"…"}</div><h2>${r ? "Test abgegeben" : "Abgabe wird geprüft"}</h2><div id="sendStatus" class="send wait"></div></div>`;
+  if (CONFIG.SHOW_RESULTS && r){
+    h += `<div class="card"><div class="scorebox">
+      <div><b>${fmt(r.total)} / ${r.max}</b><span>Punkte</span></div>
+      <div><b>${fmt(r.pct)} %</b><span>erreicht</span></div>
+      <div><b>Note ${esc(r.note)}</b><span>${esc(r.noteText)}</span></div></div></div>`;
+  }
+  $("#scrDone").innerHTML = h;
+  show("scrDone");
+}
+
+/* =========================================================================
+   INITIALISIERUNG
+   ========================================================================= */
+function init(){
+  $("#fallback").hidden=true;
+  banner("Ein Versuch in diesem Browser · Die Note wird lokal berechnet und nicht übertragen.");
+  $("#btnStart").addEventListener("click", onStart);
+  $("#inKl").addEventListener("keydown", e => { if (e.key === "Enter") onStart(); });
+  $("#btnPrev").addEventListener("click", () => goTask(S.cur - 1));
+  $("#btnNext").addEventListener("click", () => { if (S.cur === S.order.length - 1) showOverview(); else goTask(S.cur + 1); });
+
+  window.addEventListener("beforeunload", e => { if (S && !S.submitted){ e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("online", () => { if (S && S.submitted && !S.sent) { sendTries = 0; trySend(); } });
+
+  window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+  window.addEventListener("storage",e=>{if((e.key===LOCK_KEY() && e.newValue==="1")||(e.key===CONFIG.STORAGE_KEY && !S && e.newValue))location.reload()});
+  S = load();
+  if (S && S.submitted){ showDone(); startSending(); return; }
+  if (S && S.order && !isLocked()){ buildNav(); goTask(S.cur || 0); return; }
+  if (isLocked()){
+    $("#scrDone").innerHTML = `<div class="card done-head"><div class="bigcheck">${r?"✓":"…"}</div><h2>Test bereits abgegeben</h2><p class="muted">Auf diesem Gerät wurde der Test schon abgegeben.</p></div>`;
+    show("scrDone"); return;
+  }
+  show("scrStart");
+}
+init();
+})();
+</script>
+</body>
+</html>
